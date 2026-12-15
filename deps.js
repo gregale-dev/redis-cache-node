@@ -2,10 +2,16 @@
 import pg from "pg";
 import { createClient } from "redis";
 
+// node-postgres treats sslmode=require as verify-full and logs a warning about
+// it. Gregale's database certificates verify, so ask for verify-full outright.
+export function connectionString(url) {
+  return url.replace(/([?&])sslmode=(prefer|require|verify-ca)(?=&|$)/, "$1sslmode=verify-full");
+}
+
 export function createStore(databaseUrl) {
   // DATABASE_URL on Gregale goes through a transaction-mode pooler: keep the
   // pool small and don't use named prepared statements.
-  const pool = new pg.Pool({ connectionString: databaseUrl, max: 5, idleTimeoutMillis: 10_000 });
+  const pool = new pg.Pool({ connectionString: connectionString(databaseUrl), max: 5, idleTimeoutMillis: 10_000 });
   const columns = "id::int AS id, name, price_cents, updated_at";
   return {
     pool,

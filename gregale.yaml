@@ -10,7 +10,7 @@ release:
 
 # Creates the cache on the first deploy and sets REDIS_URL before the app starts.
 caches:
-  - cache: redis-cache-node
+  - cache: redis-cache-node-cache
     create:
       memory: 64
 

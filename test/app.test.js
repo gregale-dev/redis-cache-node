@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createApp } from "../app.js";
+import { connectionString } from "../deps.js";
 
 function fakes({ cacheDown = false } = {}) {
   const rows = new Map([[1, { id: 1, name: "Espresso", price_cents: 300 }]]);
@@ -115,4 +116,10 @@ test("bad input is refused", async () => {
   } finally {
     close();
   }
+});
+
+test("sslmode=require becomes verify-full", () => {
+  assert.equal(connectionString("postgres://u:p@h/db?sslmode=require"), "postgres://u:p@h/db?sslmode=verify-full");
+  assert.equal(connectionString("postgres://u:p@h/db?a=1&sslmode=require&b=2"), "postgres://u:p@h/db?a=1&sslmode=verify-full&b=2");
+  assert.equal(connectionString("postgres://u:p@localhost/db"), "postgres://u:p@localhost/db");
 });

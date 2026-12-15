@@ -2,6 +2,7 @@
 // release command, with MIGRATION_DATABASE_URL, before a version takes traffic.
 import { readdir, readFile } from "node:fs/promises";
 import pg from "pg";
+import { connectionString } from "./deps.js";
 
 const url = process.env.MIGRATION_DATABASE_URL ?? process.env.DATABASE_URL;
 if (!url) {
@@ -9,7 +10,7 @@ if (!url) {
   process.exit(1);
 }
 
-const client = new pg.Client({ connectionString: url });
+const client = new pg.Client({ connectionString: connectionString(url) });
 await client.connect();
 try {
   await client.query("SELECT pg_advisory_lock(727001)");
