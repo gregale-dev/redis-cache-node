@@ -1,0 +1,17 @@
+{
+  "name": "redis-cache-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node migrate.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "pg": "8.23.1",
+    "redis": "6.4.0"
+  }
+}

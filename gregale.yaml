@@ -1,0 +1,27 @@
+# How Gregale runs this app. See https://gregale.dev/docs/redis
+access: public
+hosting:
+  start: npm start
+  health: /healthz
+
+# Runs before each new version takes traffic; a failure keeps the old one serving.
+release:
+  command: node migrate.js
+
+# Creates the cache on the first deploy and sets REDIS_URL before the app starts.
+caches:
+  - cache: redis-cache-node
+    create:
+      memory: 64
+
+# Creates the database on the first deploy and binds it. The serving app gets
+# DATABASE_URL; only the release command gets the migration credential.
+databases:
+  - database: redis-cache-node-db
+    env: DATABASE_URL
+    access: read_write
+    create:
+      postgres_major: 17
+  - database: redis-cache-node-db
+    env: MIGRATION_DATABASE_URL
+    access: migration
